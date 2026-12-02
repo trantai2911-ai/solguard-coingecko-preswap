@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolGuard Pre-Swap — CoinGecko + Solana On-Chain & Legal Token Risk Check</title>
+  <meta name="description" content="Pre-swap Solana token risk checker combining CoinGecko on-chain liquidity data, live Solana mainnet Mint/Freeze authority RPC verification, and 12 Web3 legal compliance red-flag rules." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="logo-mark">SG</span>
+        <div>
+          <strong>SolGuard Pre-Swap</strong>
+          <span class="sub">Solana Mainnet RPC + CoinGecko Onchain API</span>
+        </div>
+      </div>
+      <div class="topbar-links">
+        <a href="https://github.com/trantai2911-ai/solguard-coingecko-preswap" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://trantai2911-ai.github.io/citelens-landing/tools/web3-token-risk-checker.html" target="_blank" rel="noopener">Full Legal Scanner</a>
+        <a href="https://trantai2911-ai.github.io/citelens-landing/web3-legal-vault/" target="_blank" rel="noopener" class="cta-pill">Web3 Legal Vault</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Built for CoinGecko × Superteam Long Tail Hackathon (Solana)</div>
+      <h1>Check Any Solana Token Before You Swap</h1>
+      <p class="lead">
+        Verify <strong>CoinGecko</strong> pool liquidity, FDV-to-reserve health, and 24h orderflow alongside live <strong>Solana mainnet</strong> Mint/Freeze authority status and <strong>12 Web3 regulatory red flags</strong> — 100% client-side, zero custody, zero wallet prompts.
+      </p>
+    </section>
+
+    <section class="card scanner-card">
+      <div class="input-row">
+        <div class="field grow">
+          <label for="mintInput">Solana Token Mint Address</label>
+          <input id="mintInput" type="text" placeholder="Paste any Solana SPL mint address (e.g. JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)" spellcheck="false" />
+        </div>
+        <button id="scanBtn" class="btn-primary">Run Pre-Swap Audit</button>
+      </div>
+
+      <div class="presets">
+        <span>Quick Live Tests:</span>
+        <div id="presetButtons" class="preset-chips"></div>
+      </div>
+
+      <details class="advanced-panel">
+        <summary>Optional: CoinGecko Analyst/Demo API Key & Project Pitch Copy Scan</summary>
+        <div class="advanced-grid">
+          <div class="field">
+            <label for="cgTier">CoinGecko API Tier</label>
+            <select id="cgTier">
+              <option value="demo">Demo / Public Fallback</option>
+              <option value="pro">Analyst / Pro Key (x-cg-pro-api-key)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cgKey">CoinGecko API Key (stored only in browser localStorage)</label>
+            <input id="cgKey" type="password" placeholder="CG-..." autocomplete="off" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="copyInput">Optional: Paste Token Landing Copy / KOL Brief to Check 12 Howey, MiCA & OFAC Legal Red Flags</label>
+          <textarea id="copyInput" rows="3" placeholder="e.g. 'Guaranteed 80% APY, 10x potential, skip #ad tags, VPN allowed for restricted users...'"></textarea>
+        </div>
+      </details>
+
+      <div id="statusBar" class="status-bar hidden"></div>
+    </section>
+
+    <section id="resultsSection" class="results hidden">
+      <div class="summary-grid">
+        <div class="card score-card">
+          <div class="score-ring" id="scoreRing">
+            <span id="scoreValue">--</span>
+            <small>/ 100</small>
+          </div>
+          <div>
+            <div id="verdictBadge" class="verdict-badge">--</div>
+            <h2 id="tokenTitle">Token Name</h2>
+            <p id="tokenMeta" class="muted"></p>
+            <div class="action-links">
+              <a id="jupiterLink" href="#" target="_blank" rel="noopener" class="btn-secondary hidden">Open Safe Quote on Jupiter</a>
+              <button id="copyJsonBtn" class="btn-ghost">Copy Audit JSON</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card metrics-card">
+          <h3>CoinGecko On-Chain Telemetry</h3>
+          <div class="metric-list" id="marketMetrics"></div>
+          <p class="source-note">Source: <span id="marketSource">--</span></p>
+        </div>
+
+        <div class="card authority-card">
+          <h3>Solana Mainnet SPL Authorities</h3>
+          <div id="authorityGrid" class="authority-grid"></div>
+        </div>
+      </div>
+
+      <div class="findings-grid">
+        <div class="card">
+          <h3>Risk Signals & Compliance Flags (<span id="riskCount">0</span>)</h3>
+          <ul id="riskList" class="signal-list"></ul>
+        </div>
+        <div class="card">
+          <h3>Verified Safety Checks (<span id="passCount">0</span>)</h3>
+          <ul id="passList" class="signal-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Powered by <strong>CoinGecko API</strong> & <strong>Solana Mainnet JSON-RPC</strong>.</span>
+      <span>Educational pre-swap diagnostic tool only — not financial, investment, or legal advice.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "solguard-coingecko-preswap",
+  "version": "1.0.0",
+  "description": "Pre-swap Solana token risk scanner combining CoinGecko Onchain API data, Solana Mainnet Mint/Freeze authority RPC verification, and 12 Web3 legal compliance rules.",
+  "type": "module",
+  "scripts": {
+    "test": "node test/test-solguard.mjs",
+    "check": "node cli/solguard-check.mjs"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
