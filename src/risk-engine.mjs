@@ -351,13 +351,22 @@ export function evaluatePreSwapRisk({ market = null, onchain = null, copyText = 
 
     if (market.fdvUsd > 0 && market.reserveUsd > 0) {
       const liqToFdv = market.reserveUsd / market.fdvUsd;
-      if (liqToFdv < 0.005) {
+      const isDeepEstablished = market.reserveUsd >= 1_000_000 && market.poolCount >= 3;
+      if (liqToFdv < 0.005 && !isDeepEstablished) {
         score -= 12;
         risks.push({
           layer: 'CoinGecko Valuation',
           severity: 'high',
           title: `Extreme FDV-to-Liquidity Mismatch (${(liqToFdv * 100).toFixed(2)}%)`,
           detail: 'Tiny liquidity backing a massive FDV signals heavy unlock/dump overhang.',
+        });
+      } else if (liqToFdv < 0.005 && isDeepEstablished) {
+        score -= 4;
+        risks.push({
+          layer: 'CoinGecko Valuation',
+          severity: 'medium',
+          title: `Concentrated Multi-Pool Liquidity (${(liqToFdv * 100).toFixed(2)}% in Top Pool)`,
+          detail: `Top DEX pool holds $${Math.round(market.reserveUsd).toLocaleString('en-US')} across ${market.poolCount}+ indexed pools; large orders should route via Jupiter aggregator.`,
         });
       }
     }
